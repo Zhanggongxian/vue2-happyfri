@@ -18,5 +18,11 @@ export default [{
     }, {
         path: '/start',
         component: r => require.ensure([], () => r(require('../page/start')), 'start')
+    }, {
+        path: '/questionBank',
+        component: r => require.ensure([], () => r(require('../page/questionBank')), 'questionBank')
+    }, {
+        path: '/questionBank/:bankId/question/:questionIndex',
+        component: r => require.ensure([], () => r(require('../page/question')), 'question')
     }]
 }]

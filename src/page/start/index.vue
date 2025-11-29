@@ -60,8 +60,8 @@ export default {
           this.$router.push('/item');
           break;
         case 'questionBank':
-          // 题库刷题 - 暂时跳转到首页
-          this.$router.push('/');
+          // 题库刷题
+          this.$router.push('/questionBank');
           break;
         default:
           // 其他功能暂时显示提示
