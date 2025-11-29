@@ -1,5 +1,7 @@
 <template>
   	<div>
+    	<!-- 返回开始页按钮 -->
+    	<div class="back_to_start" @click="goToStartPage">返回首页</div>
     	<div class="your_scores_container">
             <header class="your_scores"><span class="score_num">{{score}}</span><span class="fenshu">分！</span></header>
             <div class="result_tip">{{scoreTips}}</div>
@@ -40,7 +42,7 @@
 </template>
 
 <script>
-import {mapState} from 'vuex';
+import {mapState, mapActions} from 'vuex';
 export default {
 	name: 'score',
     data(){
@@ -54,63 +56,92 @@ export default {
             errorQuestions: [] //错题列表
         }
     },
-    computed: mapState(['answerid', 'itemDetail']),
+  computed: mapState(['answerid', 'itemDetail', 'todayQuestions', 'todayAccuracy']),
+  methods: {
+    ...mapActions(['updateUserData']),
+    // 返回开始页
+    goToStartPage() {
+        this.$router.push('/');
+    },
+    //计算分数
+    computedScore(){
+        this.answerid.forEach((item, index) => {
+            if (item == this.rightAnswer[index]) {
+                this.score += 20;
+            }
+        });
+        
+        // 更新用户学习数据
+        const questions = this.todayQuestions + this.answerid.length;
+        const accuracy = Math.round((this.score / 100) * 100); // 计算准确率
+        const rank = Math.floor(Math.random() * 100) + 1; // 模拟排名
+        
+        this.updateUserData({
+            questions: questions,
+            accuracy: accuracy,
+            rank: rank
+        });
+    },
+    //是否显示分享提示
+    showCover: function (){
+        this.showHide = !this.showHide;
+    },
+    //根据分数显示提示
+    getScoreTip: function (){
+      let index = Math.ceil(this.score/20)-1;
+      this.scoreTips = this.scoreTipsArr[index];
+    },
+    //显示错题
+    showErrorQuestions: function(){
+        this.errorQuestions = [];
+        this.answerid.forEach((item, index) => {
+            if (item != this.rightAnswer[index]) {
+                //找到对应的题目
+                const question = this.itemDetail[index];
+                //找到用户选择的答案
+                const userAnswerObj = question.topic_answer.find(function(answer) { return answer.topic_answer_id === item; });
+                const userAnswer = userAnswerObj ? userAnswerObj.answer_name : '未作答';
+                //找到正确答案
+                const correctAnswerObj = question.topic_answer.find(function(answer) { return answer.topic_answer_id === this.rightAnswer[index]; }.bind(this));
+                const correctAnswer = correctAnswerObj ? correctAnswerObj.answer_name : '未知';
+                
+                this.errorQuestions.push({
+                    topic_name: question.topic_name,
+                    userAnswer: userAnswer,
+                    correctAnswer: correctAnswer
+                });
+            }
+        });
+        this.showErrorModal = true;
+    },
+    //关闭错题模态框
+    closeErrorModal: function(){
+        this.showErrorModal = false;
+    }
+  },
 	created(){
         this.computedScore();
         this.getScoreTip();
         document.body.style.backgroundImage = 'url(./static/img/4-1.jpg)';
-    },
-    methods: {
-        //计算分数
-        computedScore(){
-            this.answerid.forEach((item, index) => {
-                if (item == this.rightAnswer[index]) {
-                    this.score += 20;
-                }
-            })
-        },
-        //是否显示分享提示
-        showCover: function (){
-            this.showHide = !this.showHide;
-        },
-        //根据分数显示提示
-        getScoreTip: function (){
-          let index = Math.ceil(this.score/20)-1;
-          this.scoreTips = this.scoreTipsArr[index];
-        },
-        //显示错题
-        showErrorQuestions: function(){
-            this.errorQuestions = [];
-            this.answerid.forEach((item, index) => {
-                if (item != this.rightAnswer[index]) {
-                    //找到对应的题目
-                    const question = this.itemDetail[index];
-                    //找到用户选择的答案
-                    const userAnswerObj = question.topic_answer.find(function(answer) { return answer.topic_answer_id === item; });
-                    const userAnswer = userAnswerObj ? userAnswerObj.answer_name : '未作答';
-                    //找到正确答案
-                    const correctAnswerObj = question.topic_answer.find(function(answer) { return answer.topic_answer_id === this.rightAnswer[index]; }.bind(this));
-                    const correctAnswer = correctAnswerObj ? correctAnswerObj.answer_name : '未知';
-                    
-                    this.errorQuestions.push({
-                        topic_name: question.topic_name,
-                        userAnswer: userAnswer,
-                        correctAnswer: correctAnswer
-                    });
-                }
-            });
-            this.showErrorModal = true;
-        },
-        //关闭错题模态框
-        closeErrorModal: function(){
-            this.showErrorModal = false;
-        }
     },
 }
 
 </script>
 
 <style lang="less">
+    .back_to_start{
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        padding: 0.3rem 0.8rem;
+        background-color: rgba(165, 29, 49, 0.8);
+        color: white;
+        border-radius: 1rem;
+        font-size: 0.6rem;
+        cursor: pointer;
+        z-index: 20;
+    }
+    
     body{
         background-image: url(../../images/4-1.jpg);
         padding-top: 1.2rem;

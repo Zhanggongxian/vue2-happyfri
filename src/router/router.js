@@ -1,16 +1,23 @@
 import App from '../App'
+import Start from '../page/start'
+import Home from '../page/home'
+import Item from '../page/item'
+import Score from '../page/score'
 
 export default [{
     path: '/',
     component: App,
     children: [{
         path: '',
-        component: r => require.ensure([], () => r(require('../page/home')), 'home')
+        component: Start
+    }, {
+        path: '/home',
+        component: Home
     }, {
         path: '/item',
-        component: r => require.ensure([], () => r(require('../page/item')), 'item')
+        component: Item
     }, {
         path: '/score',
-        component: r => require.ensure([], () => r(require('../page/score')), 'score')
+        component: Score
     }]
 }]

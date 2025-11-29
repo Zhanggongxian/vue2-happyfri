@@ -12,6 +12,9 @@ const state = {
 	itemNum: 1, // 第几题
 	allTime: 0,  //总共用时
 	timer: '', //定时器
+	todayQuestions: 0, //今日做题数
+	todayAccuracy: 0, //今日准确率
+	todayRank: 0, //今日排名
 	itemDetail: [{
 		"topic_id": 20,
 		"active_topic_id": 4,
@@ -170,6 +173,20 @@ const state = {
 	}],
 	answerid: [], //答案id
 }
+
+// 初始化时从localStorage加载用户数据
+const loadUserData = () => {
+	const userData = localStorage.getItem('userStudyData');
+	if (userData) {
+		const data = JSON.parse(userData);
+		state.todayQuestions = data.todayQuestions || 0;
+		state.todayAccuracy = data.todayAccuracy || 0;
+		state.todayRank = data.todayRank || 0;
+	}
+};
+
+// 初始化加载数据
+loadUserData();
 
 export default new Vuex.Store({
 	state,

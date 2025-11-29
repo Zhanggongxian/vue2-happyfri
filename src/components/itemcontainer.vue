@@ -1,5 +1,7 @@
 <template>
   	<section>
+    	<!-- 返回开始页按钮 -->
+    	<div class="back_to_start" @click="goToStartPage">返回首页</div>
     	<header class="top_tips">
     		<span class="num_tip" v-if="fatherComponent == 'home'">{{level}}</span>
     		<span class="num_tip" v-if="fatherComponent == 'item'">题目{{itemNum}}</span>
@@ -48,6 +50,11 @@ export default {
   		...mapActions([
   			'addNum', 'initializeData',
   		]),
+  		// 返回开始页
+  		goToStartPage() {
+  			clearInterval(this.timer);
+  			this.$router.push('/');
+  		},
   		//点击下一题
   		nextItem(){
   			if (this.choosedNum !== null) {
@@ -94,6 +101,19 @@ export default {
 </script>
 
 <style lang="less">
+	.back_to_start{
+		position: absolute;
+		top: 1rem;
+		left: 1rem;
+		padding: 0.3rem 0.8rem;
+		background-color: rgba(165, 29, 49, 0.8);
+		color: white;
+		border-radius: 1rem;
+		font-size: 0.6rem;
+		cursor: pointer;
+		z-index: 20;
+	}
+
 	.top_tips{
 		position: absolute;
 		height: 7.35rem;

@@ -11,5 +11,9 @@ export default {
 	//初始化信息
 	initializeData({ commit }) {
 		commit('INITIALIZE_DATA');
+	},
+	// 更新用户学习数据
+	updateUserData({ commit }, { questions, accuracy, rank }) {
+		commit('UPDATE_USER_DATA', { questions, accuracy, rank });
 	}
 }
