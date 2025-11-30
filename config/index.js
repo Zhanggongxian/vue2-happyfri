@@ -18,7 +18,7 @@ module.exports = {
     },
     dev: {
         env: {NODE_ENV: '"development"'},
-        port: 8889,
+        port: 3001,
         assetsSubDirectory: 'static',
         assetsPublicPath: '/',
         context: [ //代理路径

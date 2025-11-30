@@ -3,6 +3,7 @@ const REMBER_ANSWER = 'REMBER_ANSWER'
 const REMBER_TIME = 'REMBER_TIME'
 const INITIALIZE_DATA = 'INITIALIZE_DATA'
 const UPDATE_USER_DATA = 'UPDATE_USER_DATA'
+const SET_USER_INFO = 'SET_USER_INFO'
 export default {
 	//点击进入下一题
 	[ADD_ITEMNUM](state, num) {
@@ -43,5 +44,12 @@ export default {
 			todayAccuracy: state.todayAccuracy,
 			todayRank: state.todayRank
 		}));
+	},
+	
+	/*
+	设置用户信息
+	 */
+	[SET_USER_INFO](state, userInfo) {
+		state.currentUser = userInfo;
 	}
 }

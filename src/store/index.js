@@ -7,6 +7,22 @@ import ajax from '../config/ajax'
 
 Vue.use(Vuex)
 
+// 初始化默认用户数据
+function initializeDefaultUsers() {
+  const existingUsers = localStorage.getItem('happyfri_users');
+  if (!existingUsers) {
+    const defaultUsers = [
+      { id: 1001, username: 'testuser1', password: '123456' },
+      { id: 1002, username: 'demo', password: '123456' },
+      { id: 1003, username: 'student', password: '123456' }
+    ];
+    localStorage.setItem('happyfri_users', JSON.stringify(defaultUsers));
+  }
+}
+
+// 初始化默认用户
+initializeDefaultUsers();
+
 const state = {
 	level: '第一周', //活动周数
 	itemNum: 1, // 第几题
@@ -15,6 +31,7 @@ const state = {
 	todayQuestions: 0, //今日做题数
 	todayAccuracy: 0, //今日准确率
 	todayRank: 0, //今日排名
+	currentUser: JSON.parse(localStorage.getItem('happyfri_current_user') || 'null'), //当前登录用户
 	itemDetail: [{
 		"topic_id": 20,
 		"active_topic_id": 4,

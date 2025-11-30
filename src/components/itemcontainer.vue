@@ -6,9 +6,10 @@
     		<span class="num_tip" v-if="fatherComponent == 'home'">{{level}}</span>
     		<span class="num_tip" v-if="fatherComponent == 'item'">题目{{itemNum}}</span>
     	</header>
-    	<div v-if="fatherComponent == 'home'" >
+    	<div v-if="fatherComponent == 'home'">
     		<div class="home_logo item_container_style"></div>
-    		<router-link to="item" class="start button_style" ></router-link>
+    		<router-link to="/item" class="start button_style" ></router-link>
+    		<router-link to="/questionbank" class="question_bank button_style">题库刷题</router-link>
     	</div>
     	<div v-if="fatherComponent == 'item'" >
     		<div class="item_back item_container_style">
@@ -166,6 +167,12 @@ export default {
 	}
 	.start{
         background-image: url(../images/1-4.png);
+        top: 16.5rem;
+    }
+    .question_bank{
+        background-image: url(../images/1-4.png);
+        top: 19.5rem;
+        background-color: #4caf50;
     }
     .next_item{
     	background-image: url(../images/2-2.png);
