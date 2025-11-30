@@ -5,7 +5,7 @@ export default [{
     component: App,
     children: [{
         path: '',
-        component: r => require.ensure([], () => r(require('../page/start')), 'start')
+        component: r => require.ensure([], () => r(require('../page/login')), 'login')
     }, {
         path: '/home',
         component: r => require.ensure([], () => r(require('../page/home')), 'home')
@@ -18,6 +18,9 @@ export default [{
     }, {
         path: '/start',
         component: r => require.ensure([], () => r(require('../page/start')), 'start')
+    }, {
+        path: '/profile',
+        component: r => require.ensure([], () => r(require('../page/profile')), 'profile')
     }, {
         path: '/questionBank',
         component: r => require.ensure([], () => r(require('../page/questionBank')), 'questionBank')

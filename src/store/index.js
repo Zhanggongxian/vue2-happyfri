@@ -12,6 +12,7 @@ const state = {
 	itemNum: 1, // 第几题
 	allTime: 0,  //总共用时
 	timer: '', //定时器
+	currentUser: null, // 当前登录用户
 	itemDetail: [{
 		"topic_id": 20,
 		"active_topic_id": 4,

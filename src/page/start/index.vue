@@ -26,6 +26,10 @@
         <div class="function_icon online_practice_icon"></div>
         <span class="function_label">在线练习</span>
       </div>
+      <div class="function_item" @click="goTo('profile')">
+        <div class="function_icon profile_icon"></div>
+        <span class="function_label">个人中心</span>
+      </div>
       <div class="function_item" @click="goTo('favorites')">
         <div class="function_icon favorites_icon"></div>
         <span class="function_label">我的收藏</span>
@@ -62,6 +66,10 @@ export default {
         case 'questionBank':
           // 题库刷题
           this.$router.push('/questionBank');
+          break;
+        case 'profile':
+          // 个人中心
+          this.$router.push('/profile');
           break;
         default:
           // 其他功能暂时显示提示
@@ -162,6 +170,10 @@ export default {
 
 .ranking_icon {
   background-image: url(../../images/4-3.png);
+}
+
+.profile_icon {
+  background-image: url(../../images/5-1.png);
 }
 
 .wrong_questions_icon {
