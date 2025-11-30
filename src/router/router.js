@@ -27,5 +27,11 @@ export default [{
     }, {
         path: '/questionBank/:bankId/question/:questionIndex',
         component: r => require.ensure([], () => r(require('../page/question')), 'question')
+    }, {
+        path: '/favorites',
+        component: r => require.ensure([], () => r(require('../page/favorites')), 'favorites')
+    }, {
+        path: '/wrongQuestions',
+        component: r => require.ensure([], () => r(require('../page/wrongQuestions')), 'wrongQuestions')
     }]
 }]

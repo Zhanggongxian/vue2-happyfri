@@ -71,6 +71,14 @@ export default {
           // 个人中心
           this.$router.push('/profile');
           break;
+        case 'favorites':
+          // 我的收藏
+          this.$router.push('/favorites');
+          break;
+        case 'wrongQuestions':
+          // 错题本
+          this.$router.push('/wrongQuestions');
+          break;
         default:
           // 其他功能暂时显示提示
           alert(section + ' 功能正在开发中...');

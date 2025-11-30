@@ -12,6 +12,23 @@
     <div class="question-content">
       <div class="question-header">
         <span class="question-number">第 {{ currentQuestionIndex + 1 }} 题</span>
+        <div class="question-actions">
+          <button 
+            class="favorite-btn" 
+            @click="toggleFavorite"
+            :class="{ favorited: isFavorited }"
+          >
+            <i class="star-icon"></i>
+            {{ isFavorited ? '已收藏' : '收藏' }}
+          </button>
+          <button 
+            class="wrong-btn" 
+            @click="addWrongQuestion"
+          >
+            <i class="wrong-icon"></i>
+            加入错题本
+          </button>
+        </div>
       </div>
       
       <div class="question-text">
@@ -87,6 +104,10 @@ export default {
   computed: {
     currentQuestion() {
       return this.currentBank ? this.currentBank.questions[this.currentQuestionIndex] : null;
+    },
+    isFavorited() {
+      if (!this.currentQuestion || !this.$store.state.favorites) return false;
+      return this.$store.state.favorites.some(fav => fav.id === this.currentQuestion.id);
     }
   },
   methods: {
@@ -127,7 +148,30 @@ export default {
           this.completedQuestions.push(questionId);
           this.saveCompletedQuestions();
         }
+      } else {
+        // 如果选择的是错误答案，并且开启了自动收集错题，则自动加入错题本
+        if (this.$store.state.autoAddWrong) {
+          this.$store.dispatch('addWrongQuestion', this.currentQuestion);
+          alert('该题目已自动加入错题本');
+        }
       }
+    },
+    
+    // 切换收藏状态
+    toggleFavorite() {
+      if (this.isFavorited) {
+        this.$store.dispatch('removeFavorite', this.currentQuestion.id);
+        alert('已取消收藏');
+      } else {
+        this.$store.dispatch('addFavorite', this.currentQuestion);
+        alert('收藏成功');
+      }
+    },
+    
+    // 手动加入错题本
+    addWrongQuestion() {
+      this.$store.dispatch('addWrongQuestion', this.currentQuestion);
+      alert('已加入错题本');
     },
     
     toggleAnalysis() {
@@ -222,6 +266,11 @@ export default {
 
 .question-header {
   margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 .question-number {
@@ -230,6 +279,42 @@ export default {
   padding: 5px 10px;
   border-radius: 15px;
   font-size: 14px;
+}
+
+.question-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.favorite-btn, .wrong-btn {
+  background-color: #FFC107;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.3s ease;
+}
+
+.favorite-btn:hover, .wrong-btn:hover {
+  transform: translateY(-2px);
+}
+
+.favorite-btn.favorited {
+  background-color: #FF5722;
+}
+
+.wrong-btn {
+  background-color: #F44336;
+}
+
+.star-icon, .wrong-icon {
+  width: 12px;
+  height: 12px;
 }
 
 .question-text {

@@ -12,6 +12,21 @@
     		<div class="item_back item_container_style">
     			<div class="item_list_container" v-if="itemDetail.length > 0">
     				<header class="item_title">{{itemDetail[itemNum-1].topic_name}}</header>
+    				<div class="question-actions">
+    					<button 
+    						class="favorite-btn" 
+    						@click="toggleFavorite"
+    						:class="{ favorited: isFavorited }"
+    					>
+    						{{ isFavorited ? '已收藏' : '收藏' }}
+    					</button>
+    					<button 
+    						class="wrong-btn" 
+    						@click="addWrongQuestion"
+    					>
+    						加入错题本
+    					</button>
+    				</div>
     				<ul>
     					<li  v-for="(item, index) in itemDetail[itemNum-1].topic_answer" @click="choosed(index, item.topic_answer_id)" class="item_list">
     						<span class="option_style" v-bind:class="{'has_choosed':choosedNum==index}">{{chooseType(index)}}</span>
@@ -38,16 +53,50 @@ export default {
 		}
 	},
   	props:['fatherComponent'],
-  	computed: mapState([
-	  	'itemNum', //第几题
-  		'level', //第几周
-  		'itemDetail', //题目详情
-  		'timer', //计时器
-	]),
+  	computed: {
+  		...mapState([
+	  		'itemNum', //第几题
+	  		'level', //第几周
+	  		'itemDetail', //题目详情
+	  		'timer', //计时器
+  		]),
+  		isFavorited() {
+  			if (!this.currentQuestion || !this.$store.state.favorites) return false;
+  			return this.$store.state.favorites.some(fav => fav.id === this.currentQuestion.id);
+  		},
+  		currentQuestion() {
+  			if (!this.itemDetail || this.itemDetail.length === 0) return null;
+  			return {
+  				id: this.itemDetail[this.itemNum-1].topic_id,
+  				content: this.itemDetail[this.itemNum-1].topic_name,
+  				options: this.itemDetail[this.itemNum-1].topic_answer.map((item, index) => ({
+  					id: String.fromCharCode(65 + index),
+  					content: item.answer_name
+  				})),
+  				answer: this.itemDetail[this.itemNum-1].topic_answer.findIndex(item => item.topic_answer_id === this.itemDetail[this.itemNum-1].correct_answer),
+  				analysis: this.itemDetail[this.itemNum-1].analysis || '暂无解析'
+  			};
+  		}
+  	},
   	methods: {
   		...mapActions([
   			'addNum', 'initializeData',
   		]),
+  		// 切换收藏状态
+  		toggleFavorite() {
+  			if (this.isFavorited) {
+  				this.$store.dispatch('removeFavorite', this.currentQuestion.id);
+  				alert('已取消收藏');
+  			} else {
+  				this.$store.dispatch('addFavorite', this.currentQuestion);
+  				alert('收藏成功');
+  			}
+  		},
+  		// 手动加入错题本
+  		addWrongQuestion() {
+  			this.$store.dispatch('addWrongQuestion', this.currentQuestion);
+  			alert('已加入错题本');
+  		},
   		//点击下一题
   		nextItem(){
   			if (this.choosedNum !== null) {
@@ -161,6 +210,31 @@ export default {
     	left: 3rem;
 		-webkit-font-smoothing: antialiased;
     }
+	.question-actions {
+		display: flex;
+		gap: 10px;
+		margin-bottom: 10px;
+	}
+	
+	.favorite-btn, .wrong-btn {
+		background-color: #FFC107;
+		color: #fff;
+		border: none;
+		padding: 4px 8px;
+		border-radius: 10px;
+		font-size: 0.5rem;
+		cursor: pointer;
+		transition: all 0.3s ease;
+	}
+	
+	.favorite-btn.favorited {
+		background-color: #F44336;
+	}
+	
+	.favorite-btn:hover, .wrong-btn:hover {
+		transform: translateY(-1px);
+	}
+	
 	.item_title{
 		font-size: 0.65rem;
 		color: #00e;
